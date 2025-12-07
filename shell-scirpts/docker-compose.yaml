@@ -1,0 +1,12 @@
+version: '3'
+
+services:
+  csvserver:
+    image: new-image
+    container_name: new_csvserver_container
+    ports:
+      - "9393:9393"
+    env_file:
+      - /csvserver/csvserver.env
+    volumes:
+      - /csvserver/inputdata/inputFile:/csvserver/inputdata

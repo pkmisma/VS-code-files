@@ -1,16 +1,16 @@
 #!/bin/bash
+  
+echo " this script will change the .jpg files in the directory to date and filename format"
 
-echo "This script adds extension .new all files to a given directory"
+read -p "Enter the directory name (Pls provide absolute path):  " dir
 
-read -p "Enter the folder name (please provide absolute path): " dir
+file_name_change () {
+  cd $dir
+  for i in `ls -l | grep .jpg | awk '{ print $9 }'`
+  do
+    mv $i `date +'%m-%d-%Y'`-$i
+  done
 
-if [ -d $dir ]
-then
-    cd $dir
-    for i in `ls -lrt | awk '{ print $9 }'`
-    do
-            mv $i $i.new
-    done
-else
-   echo "The give input is not a directory"
-fi
+}
+
+file_name_change

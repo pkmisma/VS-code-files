@@ -1,7 +1,10 @@
 // Jenkinsfile
 pipeline {
     agent {
+        label 'any'
+    }   
         kubernetes {
+            any
             yaml """
             apiVersion: v1
             kind: Pod

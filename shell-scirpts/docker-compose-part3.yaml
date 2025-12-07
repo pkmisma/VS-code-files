@@ -1,0 +1,21 @@
+version: '3'
+
+services:
+  csvserver:
+    image: new-image
+    container_name: new_csvserver_container
+    ports:
+      - "9393:9300"
+    env_file:
+      - /csvserver/csvserver.env
+    volumes:
+      - /csvserver/inputdata/inputFile:/csvserver/inputdata
+
+
+  prometheus:
+    image: prom/prometheus:v2.45.2
+    container_name: prometheus_container
+    ports:
+      - "9090:9090"
+    volumes:
+      - /csvserver/prometheus.yml:/etc/prometheus/prometheus.yml

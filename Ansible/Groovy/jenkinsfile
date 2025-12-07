@@ -1,0 +1,26 @@
+def createPipelineJob(job, repoUrl, script, Schedule) {
+    pipelineJob($job) {
+        triggers {
+            cron {
+                spec("$Schedule")
+            }
+        }
+        definition {
+            cpsScm {
+                scm {
+                    git {
+                        remote {
+                            url("$repoUrl")
+                            credentials('creds')
+                        }
+                        branch('master')
+                    }
+                }
+                scriptPath("$script")
+            }
+            logRotator {
+                numToKeep(10)
+            }
+        }
+    }
+}
